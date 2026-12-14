@@ -1,6 +1,6 @@
 import { HttpError } from "./helpers.js";
 
-const MAX_IMAGE_BYTES = 900 * 1024;
+const MAX_IMAGE_BYTES = 1.1 * 1024 * 1024; // client 1 MB-er moddhe pathay, ektu jayga rakha
 
 // API key shudhu backend-e thake, browser-e jay na
 export async function uploadImage(dataUrl) {

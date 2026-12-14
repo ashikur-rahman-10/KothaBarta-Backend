@@ -8,7 +8,7 @@ const app = express();
 const origins = (process.env.CLIENT_ORIGINS || "http://localhost:5173").split(",").map((s) => s.trim());
 
 app.use(cors({ origin: origins, maxAge: 86400 }));
-app.use(express.json({ limit: "1.5mb" }));
+app.use(express.json({ limit: "2mb" }));
 
 app.get("/", (_req, res) => res.send("KothaBarta API running"));
 
