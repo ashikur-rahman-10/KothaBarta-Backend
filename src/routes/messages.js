@@ -35,7 +35,7 @@ router.get(
             throw new HttpError(404, "message_missing");
         }
         if (url.protocol !== "https:" || !url.hostname.endsWith(".ibb.co")) throw new HttpError(404, "message_missing");
-        const upstream = await fetch(url, { signal: AbortSignal.timeout(15000) }).catch(() => null);
+        const upstream = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "Mozilla/5.0 KothaBarta", Accept: "image/*" } }).catch(() => null);
         if (!upstream?.ok) throw new HttpError(502, "download_failed");
         const type = upstream.headers.get("content-type") || "image/jpeg";
         if (!type.startsWith("image/")) throw new HttpError(502, "download_failed");
