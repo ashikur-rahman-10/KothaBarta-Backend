@@ -1,0 +1,22 @@
+# Render-e backend (Vercel-er backup). Dashboard-e New > Blueprint diye ei file use kora jay,
+# ba nije: Web Service, Root Directory = server, Build = npm install, Start = npm start
+services:
+  - type: web
+    name: kothabarta-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_BASE64
+        sync: false
+      - key: IMGBB_API_KEY
+        sync: false
+      - key: CLIENT_ORIGINS
+        sync: false

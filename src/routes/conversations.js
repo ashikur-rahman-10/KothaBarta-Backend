@@ -275,8 +275,13 @@ router.post(
         if (replyTo && !(isId(replyTo) && (await Message.exists({ _id: replyTo, conversation: conv._id })))) {
             throw new HttpError(400, "invalid_reply");
         }
-        const img = imageData ? await uploadImage(String(imageData)) : null;
         const clientId = String(req.body.clientId || "").slice(0, 40);
+        // Vercel theke Render-e abar pathale duplicate message na hoy (duita server-i ek database)
+        if (clientId) {
+            const done = await Message.findOne({ conversation: conv._id, sender: req.user._id, clientId }).populate(populateMessage);
+            if (done) return res.status(200).json(done);
+        }
+        const img = imageData ? await uploadImage(String(imageData)) : null;
         res.status(201).json(
             await postMessage(conv, req.user, {
                 text,
